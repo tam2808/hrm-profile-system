@@ -47,14 +47,23 @@ API-thuc-tap/
 2. Tạo database mới tên `HRM_DB` (hoặc bỏ comment dòng `CREATE DATABASE HRM_DB; USE HRM_DB;` ở đầu file `hr_management_full.sql`).
 3. Mở file `hr_management_full.sql` và nhấn **Execute (F5)**.
 
-### Bước 2: Chạy Backend API (`http://localhost:5000`)
-1. Kiểm tra chuỗi kết nối `ConnectionStrings:DefaultConnection` trong `backend/HRM.Profile.API/appsettings.json` cho đúng tên SQL Server trên máy (ví dụ `Server=localhost\\SQLEXPRESS01;Database=HRM_DB;...`).
-2. Mở terminal tại thư mục gốc dự án và chạy:
-   ```powershell
-   dotnet restore backend/HRM.Profile.API/HRM.Profile.API.csproj
-   dotnet run --project backend/HRM.Profile.API/HRM.Profile.API.csproj --launch-profile http
-   ```
-3. Truy cập tài liệu Swagger UI tại: `http://localhost:5000/swagger/index.html`
+### Cách nhanh nhất (1 cú nhấp chuột khi bảo vệ báo cáo)
+Chỉ cần **nhấp đúp vào file `start.bat`** ở thư mục gốc (hoặc gõ `.\start.bat` trong Terminal). Script sẽ tự động:
+1. Bật Backend API tại `http://localhost:5000`
+2. Tự cài `npm install` (nếu máy mới chưa có `node_modules`) và bật Frontend tại `http://localhost:5173`
+3. Tự mở sẵn 2 tab trình duyệt (Swagger UI & Web quản trị).
+
+---
+
+### Hoặc chạy thủ công bằng lệnh ngắn trong Terminal
+
+#### Bước 2: Chạy Backend API (`http://localhost:5000`)
+Kiểm tra `ConnectionStrings:DefaultConnection` trong `backend/HRM.Profile.API/appsettings.json`, sau đó chạy 2 lệnh cực ngắn:
+```powershell
+cd backend/HRM.Profile.API
+dotnet run
+```
+Swagger UI: `http://localhost:5000/swagger/index.html`
 
 ### Bước 3: Chạy Frontend ReactJS (`http://localhost:5173`)
 1. Mở terminal mới tại thư mục `frontend-hrm-profile`:
