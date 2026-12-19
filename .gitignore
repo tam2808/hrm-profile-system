@@ -1,0 +1,19 @@
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+
+# Node / Vite outputs
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# IDE, OS & Archives
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+*.zip
+
